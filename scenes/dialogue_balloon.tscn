@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://q531p4y0s8sh"]
+
+[ext_resource type="Script" uid="uid://c3n67fksoypwa" path="res://Scripts/ink_systems/dialogue_baloons.gd" id="1_7fkho"]
+[ext_resource type="FontFile" uid="uid://dbc3nk7udtd3a" path="res://Fonts/LibreBaskerville-Regular.ttf" id="2_h0mjt"]
+
+[sub_resource type="Gradient" id="Gradient_53wta"]
+offsets = PackedFloat32Array(0, 0.996337, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.0823529, 0.0823529, 0.0823529, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_odo3d"]
+gradient = SubResource("Gradient_53wta")
+
+[sub_resource type="Theme" id="Theme_atpx7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu8tq"]
+bg_color = Color(0.156863, 0.286275, 0.364706, 0.552941)
+
+[node name="DialogueBalloon" type="Node2D"]
+script = ExtResource("1_7fkho")
+
+[node name="Balloon" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 605.0
+offset_bottom = 251.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Balloon"]
+visible = false
+layout_mode = 0
+offset_right = 606.0
+offset_bottom = 252.0
+texture = SubResource("GradientTexture1D_odo3d")
+
+[node name="Text" type="Label" parent="Balloon"]
+z_index = 10
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -298.5
+offset_top = -138.0
+offset_right = 299.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_h0mjt")
+theme_override_font_sizes/font_size = 23
+text = "This is basic text we can use for the text in the game
+we can still do line breaks
+weeeeeee"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+visible_characters_behavior = 1
+
+[node name="Panel" type="Panel" parent="Balloon/Text"]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_atpx7")
+theme_override_styles/panel = SubResource("StyleBoxFlat_pu8tq")
+
+[node name="Choices" type="VBoxContainer" parent="Balloon"]
+layout_mode = 0
+offset_top = 119.0
+offset_right = 605.0
+offset_bottom = 251.0

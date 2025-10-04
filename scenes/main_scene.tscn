@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnbaewcmt4vad"]
+
+[ext_resource type="Texture2D" uid="uid://cje48kb7klrgf" path="res://sprites/train_cockpit.png" id="1_w2twt"]
+[ext_resource type="Script" uid="uid://bkou5ajqq5057" path="res://scripts/systems/texture_shake.gd" id="2_pw63i"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -47.0
+offset_right = 65.749756
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_w2twt")
+expand_mode = 2
+script = ExtResource("2_pw63i")
+shake_strength = 10.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
